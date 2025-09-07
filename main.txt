@@ -1,0 +1,27 @@
+###### whats the differnce between CF mappings and parameters ?
+
+Parameters:
+  InstanceType:
+    Type: String
+    Default: t2.micro
+    AllowedValues:
+      - t2.micro
+      - t2.small
+      - t2.medium
+
+Here the user explicitly chooses the value when creating/updating the stack.Here, at stack creation, CloudFormation literally asks:
+“Which instance type do you want?”
+User decides: maybe t2.small for dev, t2.medium for prod.
+
+'------------
+
+Mappings:
+  RegionMap:
+    us-east-1:
+      AMI: ami-0c55b159cbfafe1f0
+    us-west-1:
+      AMI: ami-07f03b4fa872c8c1c
+
+
+But Here, if the stack is being deployed in us-east-1, CloudFormation automatically uses the first AMI. It doesnt ask to choose ami from user.
+The user didn’t pick the AMI — it was inferred from the mapping.
